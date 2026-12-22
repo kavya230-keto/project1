@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080a12">
+    <meta name="description" content="A neon-soaked arcade survival run. Collect the signal. Outlast the void.">
+    <title>VOID//RUN — survive the signal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Void Run home">
+          <span class="brand-mark" aria-hidden="true">V</span>
+          <span>VOID<span class="brand-slash">//</span>RUN</span>
+        </a>
+        <div class="top-status"><span class="live-dot"></span> SECTOR 09 <span class="status-divider">/</span> SIGNAL ACTIVE</div>
+        <a class="source-link" href="https://github.com/kavya230-keto/project1" target="_blank" rel="noreferrer">SOURCE <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <section class="intro" aria-labelledby="game-title">
+        <div class="eyebrow"><span class="eyebrow-line"></span> AN ENDLESS ARCADE SURVIVAL</div>
+        <h1 id="game-title">THE VOID<br><span>IS HUNGRY.</span></h1>
+        <p class="intro-copy">One pilot. No backup. Keep moving, catch the signal, and see how long you last.</p>
+      </section>
+
+      <section class="game-layout" aria-label="Void Run game">
+        <aside class="side-panel left-panel">
+          <div class="panel-label">RUN DATA <span>01</span></div>
+          <div class="stat-block"><span class="stat-name">SCORE</span><strong id="score">000000</strong></div>
+          <div class="stat-block"><span class="stat-name">BEST RUN</span><strong id="best">000000</strong></div>
+          <div class="stat-block"><span class="stat-name">SIGNAL</span><strong><span id="shards">00</span><small> SHARDS</small></strong></div>
+          <div class="side-rule"></div>
+          <div class="objective"><span class="objective-icon">✳</span><div><b>MISSION</b><p>Collect signal shards.<br>Don't touch the void.</p></div></div>
+        </aside>
+
+        <div class="arcade">
+          <div class="arcade-topline">
+            <span><i class="live-dot"></i> LIVE FEED</span>
+            <span id="run-state">STANDBY</span>
+            <span>NEO-TOKYO / 2097</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="game" aria-label="Game arena. Move with WASD or arrow keys, and press Space to dash." role="img"></canvas>
+            <div class="screen-overlay" id="overlay">
+              <div class="overlay-kicker" id="overlay-kicker">PILOT, YOUR SHIP IS READY</div>
+              <h2 id="overlay-title">ENTER<br>THE VOID<span>.</span></h2>
+              <p id="overlay-copy">Dodge the debris. Collect the signal.<br>Whatever you do, don't stop moving.</p>
+              <button class="launch-button" id="start-button"><span id="button-label">INITIATE RUN</span><span aria-hidden="true">↗</span></button>
+              <div class="overlay-hint">PRESS <kbd>ENTER</kbd> TO LAUNCH</div>
+            </div>
+            <div class="dash-flash" id="dash-flash" aria-hidden="true"></div>
+          </div>
+          <div class="arcade-footer">
+            <div class="health-label"><span class="live-dot"></span> HULL INTEGRITY</div>
+            <div class="health-track"><span id="hull-bar"></span></div>
+            <div class="level-label">LVL <b id="level">01</b></div>
+          </div>
+        </div>
+
+        <aside class="side-panel right-panel">
+          <div class="panel-label">FLIGHT MANUAL <span>02</span></div>
+          <div class="control-row"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVE</span></div>
+          <div class="control-row"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><span>ALSO MOVE</span></div>
+          <div class="control-row"><kbd class="wide-key">SPACE</kbd><span>DASH / DODGE</span></div>
+          <div class="side-rule"></div>
+          <div class="dash-info"><div class="dash-icon">↯</div><div><b>AFTERBURNER</b><p>Break through danger.<br>Recharges automatically.</p></div></div>
+          <div class="dash-meter"><span id="dash-bar"></span></div>
+          <div class="dash-caption"><span>DASH CHARGE</span><span id="dash-status">READY</span></div>
+        </aside>
+      </section>
+
+      <div class="mobile-controls" aria-label="Touch controls">
+        <div class="dpad">
+          <button data-control="up" aria-label="Move up">↑</button>
+          <button data-control="left" aria-label="Move left">←</button>
+          <button data-control="down" aria-label="Move down">↓</button>
+          <button data-control="right" aria-label="Move right">→</button>
+        </div>
+        <button class="mobile-dash" data-control="dash">DASH <span>↯</span></button>
+      </div>
+
+      <footer class="page-footer">
+        <span>NO SAVE POINTS. NO SECOND CHANCES.</span>
+        <span>BUILT FOR THE EDGE OF YOUR SEAT <span class="footer-star">✳</span></span>
+      </footer>
+    </main>
+  </body>
+</html>
